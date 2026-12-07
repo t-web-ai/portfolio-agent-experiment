@@ -39,7 +39,7 @@ const pageShell =
   'mx-auto w-[calc(100%_-_64px)] max-w-[1080px] max-[720px]:w-[calc(100%_-_40px)] max-[420px]:w-[calc(100%_-_32px)]'
 const eyebrowClass =
   'flex items-center gap-2.5 text-[9px] font-semibold tracking-[.16em] text-muted'
-const sectionIndexClass =
+const sectionLabelClass =
   'm-0 text-[9px] font-semibold tracking-[.13em] text-muted'
 const arrowLinkClass =
   'text-[11px] text-ink no-underline hover:underline hover:underline-offset-4'
@@ -202,7 +202,7 @@ function Home() {
             alt="Toe Thiha Kyaw"
           />
           <div className="absolute left-[18px] top-[18px] z-10 text-[9px] tracking-[.1em] text-[#c3c1ba]">
-            TTK <span className="text-[#77756e]">—</span> 01
+            TTK
           </div>
           <div className="absolute bottom-[17px] left-[18px] right-[18px] z-10 flex justify-between text-[8px] tracking-[.12em] text-[#c3c1ba]">
             <span>CURIOUS BY NATURE</span>
@@ -215,9 +215,7 @@ function Home() {
         <div
           className={`${pageShell} grid min-h-[205px] grid-cols-[.7fr_1.5fr_auto] items-center gap-[38px] max-[720px]:min-h-0 max-[720px]:grid-cols-[1fr_auto] max-[720px]:gap-5 max-[720px]:py-[30px]`}
         >
-          <p className={sectionIndexClass}>
-            01 <span className="px-[5px] text-[#999]">/</span> A LITTLE ABOUT ME
-          </p>
+          <p className={sectionLabelClass}>A LITTLE ABOUT ME</p>
           <p className="m-0 max-w-[570px] font-display text-[clamp(17px,2vw,22px)] leading-[1.6] max-[720px]:col-span-full max-[720px]:row-start-2">
             I’m a developer who enjoys connecting clean interfaces with
             dependable functionality. My work spans social platforms,
@@ -234,30 +232,25 @@ function Home() {
 
       <section className={`${pageShell} py-[83px] pb-24 max-[720px]:py-[58px] max-[720px]:pb-[70px]`}>
         <div className="mb-[21px] flex items-center justify-between">
-          <p className={sectionIndexClass}>
-            02 <span className="px-[5px] text-[#999]">/</span> SELECTED WORK
-          </p>
+          <p className={sectionLabelClass}>SELECTED WORK</p>
           <Link className={arrowLinkClass} to="/projects">
             All projects <span className="ml-2">↗</span>
           </Link>
         </div>
         <div className="border-t border-line">
-          {projects.slice(0, 3).map((project, index) => (
+          {projects.slice(0, 3).map((project) => (
             <Link
-              className="grid min-h-[82px] grid-cols-[56px_1.1fr_1fr_22px] items-center gap-[14px] border-b border-line text-ink no-underline transition-[padding] hover:px-2 max-[720px]:grid-cols-[34px_1fr_20px] max-[720px]:gap-2.5 max-[720px]:py-[13px]"
+              className="grid min-h-[82px] grid-cols-[1.1fr_1fr_22px] items-center gap-[14px] border-b border-line text-ink no-underline transition-[padding] hover:px-2 max-[720px]:grid-cols-[1fr_20px] max-[720px]:gap-2.5 max-[720px]:py-[13px]"
               to="/projects"
               key={project.name}
             >
-              <span className="text-[10px] tracking-[.08em] text-[#777]">
-                0{index + 1}
-              </span>
               <span className="font-display text-xl max-[720px]:text-lg">
                 {project.name}
               </span>
-              <span className="text-[11px] text-muted max-[720px]:col-start-2 max-[720px]:row-start-2">
+              <span className="text-[11px] text-muted max-[720px]:col-start-1 max-[720px]:row-start-2">
                 {project.category}
               </span>
-              <span className="col-start-4 justify-self-end text-sm text-[#777] max-[720px]:col-start-3 max-[720px]:row-span-2 max-[720px]:row-start-1" aria-hidden="true">
+              <span className="col-start-3 justify-self-end text-sm text-[#777] max-[720px]:col-start-2 max-[720px]:row-span-2 max-[720px]:row-start-1" aria-hidden="true">
                 ↗
               </span>
             </Link>
@@ -322,16 +315,12 @@ function Experience() {
         </p>
       </div>
       <section className="mt-8 space-y-3">
-        {[...experience].reverse().map((item, index) => (
+        {[...experience].reverse().map((item) => (
           <article
             className="grid grid-cols-[150px_1fr] border border-line bg-panel max-[600px]:grid-cols-1"
             key={`${item.role}-${item.period}`}
           >
-            <div className="flex flex-col justify-between gap-5 border-r border-line p-5 max-[600px]:flex-row max-[600px]:items-center max-[600px]:border-b max-[600px]:border-r-0 max-[600px]:py-3.5">
-              <span className="text-[9px] font-semibold tracking-[.13em] text-muted">
-                0{index + 1} <span className="px-1 text-[#999]">/</span>{' '}
-                EXPERIENCE
-              </span>
+            <div className="border-r border-line p-5 max-[600px]:border-b max-[600px]:border-r-0 max-[600px]:py-3.5">
               <p className="m-0 text-[11px] text-muted">{item.period}</p>
             </div>
             <div className="p-6 max-[600px]:p-5">
@@ -462,9 +451,7 @@ function Skills() {
         </p>
       </div>
       <section className="pt-[34px]">
-        <p className={`${sectionIndexClass} mb-5`}>
-          01 <span className="px-[5px] text-[#999]">/</span> TECHNOLOGIES
-        </p>
+        <p className={`${sectionLabelClass} mb-5`}>TECHNOLOGIES</p>
         <div
           ref={carouselRef}
           aria-label="Technology skills. Drag to browse."
@@ -550,15 +537,12 @@ function Projects() {
         </p>
       </div>
       <div className="border-t border-line">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <article
             className="grid grid-cols-[.7fr_1.3fr] gap-[35px] border-b border-line py-[27px] pb-[31px] max-[720px]:grid-cols-1 max-[720px]:gap-[19px] max-[720px]:py-[22px] max-[720px]:pb-[26px]"
             key={project.name}
           >
-            <div className="flex items-start justify-between gap-[15px] max-[720px]:justify-start">
-              <span className="text-[10px] tracking-[.08em] text-[#777]">
-                0{index + 1}
-              </span>
+            <div>
               <span className="text-xs text-muted">{project.category}</span>
             </div>
             <div>
