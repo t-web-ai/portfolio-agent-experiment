@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import portfolioData from './data/portfolio.json'
 import './App.css'
@@ -12,6 +13,8 @@ const navigation = [
 ]
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -19,12 +22,33 @@ function Header() {
           <span className="wordmark-mark" aria-hidden="true">T</span>
           <span>TOE THIHA KYAW</span>
         </Link>
-        <nav className="site-nav" aria-label="Main navigation">
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {menuOpen ? (
+              <path d="m6 6 12 12M18 6 6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+        </button>
+        <nav
+          className={`site-nav${menuOpen ? ' is-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
           {navigation.map(({ to, label, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
+              onClick={() => setMenuOpen(false)}
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
             >
               {label}

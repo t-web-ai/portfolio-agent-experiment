@@ -58,8 +58,8 @@
     },
     {
       "name": "Mail System",
-      "category": "Full-stack development",
-      "description": "Implemented backend APIs and dashboard features for a mail system, contributing to most of its key features.",
+      "category": "Frontend development",
+      "description": "Focused on building the mail dashboard frontend with Next.js, while also contributing to some backend APIs.",
       "technologies": ["Next.js", "Node.js", "BullMQ", "IMAPFlow", "Redis", "Mongoose"]
     }
   ],
