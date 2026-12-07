@@ -361,6 +361,7 @@ function Experience() {
 
 function Skills() {
   const carouselRef = useRef(null)
+  const loopWidthRef = useRef(0)
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
   const isDraggingRef = useRef(false)
   const isHoveredRef = useRef(false)
@@ -370,24 +371,28 @@ function Skills() {
     const carousel = carouselRef.current
     if (!carousel) return
 
-    const getLoopWidth = () =>
-      carousel.firstElementChild?.getBoundingClientRect().width ?? 0
+    const updateLoopWidth = () => {
+      loopWidthRef.current =
+        carousel.firstElementChild?.getBoundingClientRect().width ?? 0
+    }
     const normalizePosition = () => {
-      const loopWidth = getLoopWidth()
+      updateLoopWidth()
+      const loopWidth = loopWidthRef.current
       if (loopWidth > 0) {
         carousel.scrollLeft =
           ((carousel.scrollLeft % loopWidth) + loopWidth) % loopWidth
       }
     }
 
-    carousel.scrollLeft = getLoopWidth()
+    updateLoopWidth()
+    carousel.scrollLeft = loopWidthRef.current
 
     let frameId
     let previousFrame = 0
     const animate = (timestamp) => {
       if (previousFrame && !isDraggingRef.current && !isHoveredRef.current) {
         const elapsed = Math.min(timestamp - previousFrame, 50)
-        const loopWidth = getLoopWidth()
+        const loopWidth = loopWidthRef.current
         const nextPosition = carousel.scrollLeft - elapsed * 0.035
         carousel.scrollLeft =
           loopWidth > 0 && nextPosition <= 0
@@ -426,8 +431,7 @@ function Skills() {
     const carousel = carouselRef.current
     if (!carousel) return
 
-    const loopWidth =
-      carousel.firstElementChild?.getBoundingClientRect().width ?? 0
+    const loopWidth = loopWidthRef.current
     if (loopWidth === 0) return
     const position =
       dragStartRef.current.scrollLeft -
