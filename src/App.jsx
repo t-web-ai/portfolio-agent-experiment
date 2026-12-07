@@ -1,8 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import {
+  siExpress,
+  siLaravel,
+  siMailbox,
+  siMongodb,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siOpenapiinitiative,
+  siPrisma,
+  siReact,
+  siRedis,
+} from 'simple-icons'
 import portfolioData from './data/portfolio.json'
 
-const { projects, skills } = portfolioData
+const { projects, skills, experience } = portfolioData
+const currentYear = new Date().getFullYear()
+const skillIcons = {
+  react: siReact,
+  nextjs: siNextdotjs,
+  nodejs: siNodedotjs,
+  express: siExpress,
+  laravel: siLaravel,
+  prisma: siPrisma,
+  mysql: siMysql,
+  mongodb: siMongodb,
+  redis: siRedis,
+  queue: {
+    hex: '77756e',
+    path: 'M3 4h18v4H3zM3 10h18v4H3zM3 16h18v4H3z',
+  },
+  mail: siMailbox,
+  api: siOpenapiinitiative,
+}
 
 const pageShell =
   'mx-auto w-[calc(100%_-_64px)] max-w-[1080px] max-[720px]:w-[calc(100%_-_40px)] max-[420px]:w-[calc(100%_-_32px)]'
@@ -19,6 +50,8 @@ const navigation = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/experience', label: 'Experience' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -85,7 +118,7 @@ function Header() {
               end={end}
               onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
-                `border-b py-2 text-base font-medium transition-colors max-[720px]:py-[11px] ${
+                `border-b py-2 text-base font-medium transition-colors max-[720px]:self-start max-[720px]:py-[11px] ${
                   isActive
                     ? 'border-ink text-ink'
                     : 'border-transparent text-muted hover:text-ink'
@@ -130,7 +163,10 @@ function Home() {
       >
         <div className="max-w-[650px]">
           <Eyebrow>
-            PORTFOLIO <span className="ml-[5px] text-[#77756e]">2026</span>
+            PORTFOLIO{' '}
+            <span className="ml-[5px] text-[#77756e]">
+              {currentYear}
+            </span>
           </Eyebrow>
           <h1 className="mb-[17px] mt-[31px] font-display text-[clamp(72px,10vw,128px)] font-normal leading-[.86] tracking-[-.075em] max-[720px]:text-[clamp(62px,14vw,104px)]">
             Toe Thiha
@@ -267,20 +303,228 @@ function About() {
         </div>
       </section>
 
-      <section className="grid grid-cols-[.55fr_1.45fr] gap-[50px] border-b border-line py-[37px] max-[720px]:grid-cols-1 max-[720px]:gap-[17px] max-[720px]:py-[25px]">
-        <div className="text-[9px] font-semibold tracking-[.13em] text-muted">
-          TOOLS &amp; TECHNOLOGIES
-        </div>
-        <ul className="m-0 flex list-none flex-wrap gap-[9px] p-0">
-          {skills.map((skill) => (
-            <li
-              className="border border-line px-[11px] py-2 text-[10px] text-[#444]"
-              key={skill}
+    </main>
+  )
+}
+
+function Experience() {
+  return (
+    <main className={pageClass}>
+      <Eyebrow>EXPERIENCE</Eyebrow>
+      <div className="mb-[10px] mt-[34px] grid grid-cols-[1.2fr_.8fr] items-end gap-[50px] border-b border-line pb-[52px] max-[720px]:grid-cols-1 max-[720px]:gap-6 max-[720px]:pb-[35px]">
+        <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
+          Where I’ve
+          <br />
+          built <span className="text-[#77756e] italic">experience.</span>
+        </h1>
+        <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
+          My path from school projects to professional full-stack development.
+        </p>
+      </div>
+      <section className="mt-8 space-y-3">
+        {[...experience].reverse().map((item, index) => (
+          <article
+            className="grid grid-cols-[150px_1fr] border border-line bg-panel max-[600px]:grid-cols-1"
+            key={`${item.role}-${item.period}`}
+          >
+            <div className="flex flex-col justify-between gap-5 border-r border-line p-5 max-[600px]:flex-row max-[600px]:items-center max-[600px]:border-b max-[600px]:border-r-0 max-[600px]:py-3.5">
+              <span className="text-[9px] font-semibold tracking-[.13em] text-muted">
+                0{index + 1} <span className="px-1 text-[#999]">/</span>{' '}
+                EXPERIENCE
+              </span>
+              <p className="m-0 text-[11px] text-muted">{item.period}</p>
+            </div>
+            <div className="p-6 max-[600px]:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="m-0 font-display text-[26px] font-normal tracking-[-.03em] max-[600px]:text-[23px]">
+                  {item.role}
+                </h2>
+                {item.period.endsWith('Present') && (
+                  <span className="border border-line bg-paper px-2.5 py-1 text-[9px] font-semibold tracking-[.1em] text-muted">
+                    CURRENT
+                  </span>
+                )}
+              </div>
+              <p className="mb-0 mt-2 text-[10px] font-semibold tracking-[.12em] text-muted">
+                {item.organization}
+              </p>
+              <p className="mb-0 mt-4 max-w-[600px] text-sm leading-[1.75] text-muted">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+  )
+}
+
+function Skills() {
+  const carouselRef = useRef(null)
+  const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
+  const isDraggingRef = useRef(false)
+  const isHoveredRef = useRef(false)
+  const [isDragging, setIsDragging] = useState(false)
+
+  useEffect(() => {
+    const carousel = carouselRef.current
+    if (!carousel) return
+
+    const getLoopWidth = () =>
+      carousel.firstElementChild?.getBoundingClientRect().width ?? 0
+    const normalizePosition = () => {
+      const loopWidth = getLoopWidth()
+      if (loopWidth > 0) {
+        carousel.scrollLeft =
+          ((carousel.scrollLeft % loopWidth) + loopWidth) % loopWidth
+      }
+    }
+
+    carousel.scrollLeft = getLoopWidth()
+
+    let frameId
+    let previousFrame = 0
+    const animate = (timestamp) => {
+      if (previousFrame && !isDraggingRef.current && !isHoveredRef.current) {
+        const elapsed = Math.min(timestamp - previousFrame, 50)
+        const loopWidth = getLoopWidth()
+        const nextPosition = carousel.scrollLeft - elapsed * 0.035
+        carousel.scrollLeft =
+          loopWidth > 0 && nextPosition <= 0
+            ? nextPosition + loopWidth
+            : nextPosition
+      }
+
+      previousFrame = timestamp
+      frameId = requestAnimationFrame(animate)
+    }
+
+    window.addEventListener('resize', normalizePosition)
+    frameId = requestAnimationFrame(animate)
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('resize', normalizePosition)
+    }
+  }, [])
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const carousel = carouselRef.current
+    if (!carousel) return
+
+    isDraggingRef.current = true
+    dragStartRef.current = {
+      x: event.clientX,
+      scrollLeft: carousel.scrollLeft,
+    }
+    setIsDragging(true)
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const handlePointerMove = (event) => {
+    if (!isDraggingRef.current) return
+    const carousel = carouselRef.current
+    if (!carousel) return
+
+    const loopWidth =
+      carousel.firstElementChild?.getBoundingClientRect().width ?? 0
+    if (loopWidth === 0) return
+    const position =
+      dragStartRef.current.scrollLeft -
+      (event.clientX - dragStartRef.current.x)
+    carousel.scrollLeft = ((position % loopWidth) + loopWidth) % loopWidth
+  }
+
+  const handlePointerUp = (event) => {
+    isDraggingRef.current = false
+    setIsDragging(false)
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
+
+  return (
+    <main className={pageClass}>
+      <Eyebrow>SKILLS</Eyebrow>
+      <div className="mb-[10px] mt-[34px] grid grid-cols-[1.2fr_.8fr] items-end gap-[50px] border-b border-line pb-[52px] max-[720px]:grid-cols-1 max-[720px]:gap-6 max-[720px]:pb-[35px]">
+        <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
+          Tools I work
+          <br />
+          <span className="text-[#77756e] italic">with.</span>
+        </h1>
+        <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
+          Technologies and tools I’ve used across frontend, backend, and
+          full-stack projects.
+        </p>
+      </div>
+      <section className="pt-[34px]">
+        <p className={`${sectionIndexClass} mb-5`}>
+          01 <span className="px-[5px] text-[#999]">/</span> TECHNOLOGIES
+        </p>
+        <div
+          ref={carouselRef}
+          aria-label="Technology skills. Drag to browse."
+          className={`flex touch-pan-y overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          } select-none`}
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') {
+              isHoveredRef.current = true
+            }
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') {
+              isHoveredRef.current = false
+            }
+          }}
+          onPointerCancel={handlePointerUp}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          role="region"
+          tabIndex={0}
+        >
+          {[0, 1].map((copy) => (
+            <ul
+              aria-hidden={copy === 1}
+              aria-label={copy === 0 ? 'Technology skills' : undefined}
+              className="m-0 flex shrink-0 list-none gap-3 pr-3 p-0"
+              key={copy}
             >
-              {skill}
-            </li>
+              {skills.map((skill) => {
+                const icon = skillIcons[skill.icon]
+                return (
+                  <li
+                    className="flex w-[176px] flex-none flex-col justify-between gap-8 border border-line bg-panel p-5 transition-colors hover:border-ink max-[520px]:w-[154px] max-[520px]:gap-6 max-[520px]:p-4"
+                    key={`${skill.name}-${copy}`}
+                  >
+                    <span
+                      className="grid size-12 place-items-center border border-line bg-paper"
+                      style={{ color: `#${icon.hex}` }}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        className="size-7"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d={icon.path} />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="mb-1 mt-0 text-[9px] font-semibold tracking-[.12em] text-muted">
+                        {skill.category}
+                      </p>
+                      <h2 className="m-0 font-display text-lg font-normal">
+                        {skill.name}
+                      </h2>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
           ))}
-        </ul>
+        </div>
       </section>
     </main>
   )
@@ -424,6 +668,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/experience" element={<Experience />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

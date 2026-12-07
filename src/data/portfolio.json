@@ -51,18 +51,38 @@
       "technologies": ["Next.js", "Node.js", "BullMQ", "IMAPFlow", "Redis", "Mongoose"]
     }
   ],
+  "experience": [
+    {
+      "role": "School Projects",
+      "organization": "Academic experience",
+      "period": "2019 – 2025",
+      "description": "Built practical experience through software projects completed during school."
+    },
+    {
+      "role": "Developer Intern",
+      "organization": "Secure Link Company",
+      "period": "June – September 2025",
+      "description": "Worked with the Laravel framework during my internship."
+    },
+    {
+      "role": "Full Stack Developer",
+      "organization": "Connected Group Company",
+      "period": "October 2025 – Present",
+      "description": "Work across the stack, with most of my work focused on frontend development."
+    }
+  ],
   "skills": [
-    "React",
-    "Next.js",
-    "Node.js",
-    "Express",
-    "Laravel",
-    "Prisma",
-    "MySQL",
-    "MongoDB",
-    "Redis",
-    "BullMQ",
-    "IMAPFlow",
-    "API integration"
+    { "name": "React", "icon": "react", "category": "Frontend" },
+    { "name": "Next.js", "icon": "nextjs", "category": "Framework" },
+    { "name": "Node.js", "icon": "nodejs", "category": "Backend" },
+    { "name": "Express", "icon": "express", "category": "Framework" },
+    { "name": "Laravel", "icon": "laravel", "category": "Framework" },
+    { "name": "Prisma", "icon": "prisma", "category": "ORM" },
+    { "name": "MySQL", "icon": "mysql", "category": "SQL database" },
+    { "name": "MongoDB", "icon": "mongodb", "category": "NoSQL database" },
+    { "name": "Redis", "icon": "redis", "category": "In-memory data store" },
+    { "name": "BullMQ", "icon": "queue", "category": "Job queue" },
+    { "name": "IMAPFlow", "icon": "mail", "category": "IMAP / email" },
+    { "name": "API integration", "icon": "api", "category": "API" }
   ]
 }
