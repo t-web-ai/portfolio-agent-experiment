@@ -68,7 +68,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="border-b border-line">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <div
         className={`${pageShell} flex min-h-[76px] items-center justify-between gap-[30px] max-[720px]:min-h-[68px] max-[720px]:flex-wrap max-[720px]:gap-x-5 max-[720px]:gap-y-2 max-[720px]:py-[13px] max-[420px]:gap-[11px]`}
       >
