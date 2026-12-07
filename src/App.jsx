@@ -42,7 +42,7 @@ const eyebrowClass =
 const sectionLabelClass =
   'm-0 text-[9px] font-semibold tracking-[.13em] text-muted'
 const arrowLinkClass =
-  'text-[11px] text-ink no-underline hover:underline hover:underline-offset-4'
+  'text-[11px] text-accent no-underline hover:underline hover:underline-offset-4'
 const pageClass =
   `${pageShell} min-h-[calc(100vh_-_150px)] py-[74px] pb-[110px] max-[720px]:min-h-[calc(100vh_-_140px)] max-[720px]:py-[55px] max-[720px]:pb-[80px]`
 
@@ -58,7 +58,7 @@ const navigation = [
 function Eyebrow({ children }) {
   return (
     <p className={eyebrowClass}>
-      <span className="h-px w-[25px] bg-ink" />
+      <span className="h-px w-[25px] bg-accent" />
       {children}
     </p>
   )
@@ -83,7 +83,7 @@ function Header() {
           <span>TOE THIHA KYAW</span>
         </Link>
         <button
-          className="hidden size-11 items-center justify-center border-0 bg-transparent text-muted transition-colors hover:text-ink max-[720px]:inline-flex"
+          className="hidden size-11 items-center justify-center border-0 bg-transparent text-muted transition-colors hover:text-accent max-[720px]:inline-flex"
           type="button"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-controls="primary-navigation"
@@ -120,8 +120,8 @@ function Header() {
               className={({ isActive }) =>
                 `border-b py-2 text-base font-medium transition-colors max-[720px]:self-start max-[720px]:py-[11px] ${
                   isActive
-                    ? 'border-ink text-ink'
-                    : 'border-transparent text-muted hover:text-ink'
+                    ? 'border-accent text-accent'
+                    : 'border-transparent text-muted hover:text-accent'
                 }`
               }
             >
@@ -145,7 +145,7 @@ function Footer() {
           Developer
         </span>
         <a
-          className="text-ink no-underline hover:underline hover:underline-offset-4"
+          className="text-accent no-underline hover:underline hover:underline-offset-4"
           href="mailto:toeethihakyaw@gmail.com"
         >
           toeethihakyaw@gmail.com ↗
@@ -164,14 +164,14 @@ function Home() {
         <div className="max-w-[650px]">
           <Eyebrow>
             PORTFOLIO{' '}
-            <span className="ml-[5px] text-[#77756e]">
+            <span className="ml-[5px] text-accent">
               {currentYear}
             </span>
           </Eyebrow>
           <h1 className="mb-[17px] mt-[31px] font-display text-[clamp(72px,10vw,128px)] font-normal leading-[.86] tracking-[-.075em] max-[720px]:text-[clamp(62px,14vw,104px)]">
             Toe Thiha
             <br />
-            Kyaw<span className="text-[#77756e]">.</span>
+            Kyaw<span className="text-accent">.</span>
           </h1>
           <p className="mt-[27px] font-display text-[22px] italic">
             Full Stack Developer
@@ -182,7 +182,7 @@ function Home() {
           </p>
           <div className="mt-[30px] flex items-center gap-6 max-[420px]:gap-[18px]">
             <Link
-              className="inline-flex min-h-12 items-center justify-center gap-[22px] bg-ink px-[18px] text-xs text-white no-underline transition-colors hover:bg-[#ddd] hover:text-ink"
+              className="inline-flex min-h-12 items-center justify-center gap-[22px] bg-accent px-[18px] text-xs text-white no-underline transition-colors hover:bg-[#405b76]"
               to="/projects"
             >
               Explore my work <span className="text-[15px]" aria-hidden="true">↗</span>
@@ -193,7 +193,7 @@ function Home() {
           </div>
         </div>
         <aside
-          className="relative flex min-h-[390px] items-center justify-center overflow-hidden bg-[#191918] max-[720px]:min-h-[300px]"
+          className="relative flex min-h-[390px] items-center justify-center overflow-hidden bg-ink max-[720px]:min-h-[300px]"
           aria-label="Portrait of Toe Thiha Kyaw"
         >
           <img
@@ -269,7 +269,7 @@ function About() {
         <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
           A developer
           <br />
-          who builds <span className="text-[#77756e] italic">with purpose.</span>
+          who builds <span className="text-accent italic">with purpose.</span>
         </h1>
         <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
           I’m Toe Thiha Kyaw, a Full Stack Developer focused on making useful,
@@ -308,7 +308,7 @@ function Experience() {
         <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
           Where I’ve
           <br />
-          built <span className="text-[#77756e] italic">experience.</span>
+          built <span className="text-accent italic">experience.</span>
         </h1>
         <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
           My path from school projects to professional full-stack development.
@@ -443,7 +443,7 @@ function Skills() {
         <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
           Tools I work
           <br />
-          <span className="text-[#77756e] italic">with.</span>
+          <span className="text-accent italic">with.</span>
         </h1>
         <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
           Technologies and tools I’ve used across frontend, backend, and
@@ -486,7 +486,7 @@ function Skills() {
                 const icon = skillIcons[skill.icon]
                 return (
                   <li
-                    className="flex w-[176px] flex-none flex-col justify-between gap-8 border border-line bg-panel p-5 transition-colors hover:border-ink max-[520px]:w-[154px] max-[520px]:gap-6 max-[520px]:p-4"
+                    className="flex w-[176px] flex-none flex-col justify-between gap-8 border border-line bg-panel p-5 transition-colors hover:border-accent max-[520px]:w-[154px] max-[520px]:gap-6 max-[520px]:p-4"
                     key={`${skill.name}-${copy}`}
                   >
                     <span
@@ -529,7 +529,7 @@ function Projects() {
         <h1 className="m-0 font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em] max-[720px]:text-[clamp(54px,12vw,82px)]">
           Things I’ve
           <br />
-          helped <span className="text-[#77756e] italic">build.</span>
+          helped <span className="text-accent italic">build.</span>
         </h1>
         <p className="mb-1 mt-0 max-w-[360px] text-sm leading-[1.8] text-muted">
           A selection of projects across full-stack development, frontend
@@ -569,7 +569,7 @@ function Projects() {
                 >
                   {project.links.map((link) => (
                     <a
-                      className="text-xs text-ink underline decoration-[#aaa] underline-offset-4 hover:decoration-ink"
+                      className="text-xs text-accent underline decoration-[#aaa] underline-offset-4 hover:decoration-accent"
                       href={link.href}
                       key={link.href}
                       target="_blank"
@@ -596,21 +596,21 @@ function Contact() {
         <h1 className="m-0 font-display text-[clamp(64px,10vw,120px)] font-normal leading-[.94] tracking-[-.065em]">
           Have a good
           <br />
-          <span className="text-[#77756e] italic">one in mind?</span>
+          <span className="text-accent italic">one in mind?</span>
         </h1>
         <p className="mb-0 mt-[25px] max-w-[420px] text-sm leading-[1.8] text-muted">
           I’m open to conversations about development opportunities and
           interesting projects. Feel free to reach out.
         </p>
         <a
-          className="mt-[41px] inline-flex items-center gap-[14px] border-b border-ink pb-2 font-display text-[clamp(20px,4vw,30px)] text-ink no-underline"
+          className="mt-[41px] inline-flex items-center gap-[14px] border-b border-accent pb-2 font-display text-[clamp(20px,4vw,30px)] text-accent no-underline"
           href="mailto:toeethihakyaw@gmail.com"
         >
           toeethihakyaw@gmail.com <span className="font-sans text-base" aria-hidden="true">↗</span>
         </a>
         <div className="mt-[26px] flex gap-[25px]">
           <a
-            className="text-[11px] text-muted no-underline hover:text-ink hover:underline hover:underline-offset-4"
+            className="text-[11px] text-muted no-underline hover:text-accent hover:underline hover:underline-offset-4"
             href="https://github.com/t-web-ai"
             target="_blank"
             rel="noreferrer"
@@ -618,7 +618,7 @@ function Contact() {
             GitHub <span className="ml-1" aria-hidden="true">↗</span>
           </a>
           <a
-            className="text-[11px] text-muted no-underline hover:text-ink hover:underline hover:underline-offset-4"
+            className="text-[11px] text-muted no-underline hover:text-accent hover:underline hover:underline-offset-4"
             href="tel:09777910521"
           >
             09777910521 <span className="ml-1" aria-hidden="true">↗</span>
@@ -636,10 +636,10 @@ function NotFound() {
       <h1 className="mb-0 mt-[35px] font-display text-[clamp(54px,8vw,93px)] font-normal leading-[.94] tracking-[-.065em]">
         This page
         <br />
-        <span className="text-[#77756e] italic">isn’t here.</span>
+        <span className="text-accent italic">isn’t here.</span>
       </h1>
       <Link
-        className="mt-8 inline-flex min-h-12 items-center justify-center gap-[22px] bg-ink px-[18px] text-xs text-white no-underline transition-colors hover:bg-[#ddd] hover:text-ink"
+        className="mt-8 inline-flex min-h-12 items-center justify-center gap-[22px] bg-accent px-[18px] text-xs text-white no-underline transition-colors hover:bg-[#405b76]"
         to="/"
       >
         Back to home <span className="text-[15px]" aria-hidden="true">↗</span>
