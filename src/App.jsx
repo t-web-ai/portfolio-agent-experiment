@@ -158,18 +158,17 @@ function Home() {
         </div>
         <aside
           className="relative flex min-h-[390px] items-center justify-center overflow-hidden bg-[#191918] max-[720px]:min-h-[300px]"
-          aria-label="Portfolio introduction"
+          aria-label="Portrait of Toe Thiha Kyaw"
         >
-          <div className="absolute left-[18px] top-[18px] text-[9px] tracking-[.1em] text-[#c3c1ba]">
+          <img
+            className="absolute inset-0 size-full object-cover object-[center_28%]"
+            src="/profile.jpg"
+            alt="Toe Thiha Kyaw"
+          />
+          <div className="absolute left-[18px] top-[18px] z-10 text-[9px] tracking-[.1em] text-[#c3c1ba]">
             TTK <span className="text-[#77756e]">—</span> 01
           </div>
-          <div
-            className="font-display text-[clamp(120px,19vw,225px)] leading-none tracking-[-.13em] text-paper max-[720px]:text-[170px]"
-            aria-hidden="true"
-          >
-            T<span className="text-[#8c8a83]">K</span>
-          </div>
-          <div className="absolute bottom-[17px] left-[18px] right-[18px] flex justify-between text-[8px] tracking-[.12em] text-[#c3c1ba]">
+          <div className="absolute bottom-[17px] left-[18px] right-[18px] z-10 flex justify-between text-[8px] tracking-[.12em] text-[#c3c1ba]">
             <span>CURIOUS BY NATURE</span>
             <span>BUILT FOR THE WEB</span>
           </div>

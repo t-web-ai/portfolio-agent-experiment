@@ -7,15 +7,11 @@
       "technologies": ["React", "Node.js", "Express", "Prisma", "MySQL"],
       "links": [
         {
-          "label": "Live demo",
-          "href": "https://social-media-blue-one.vercel.app"
-        },
-        {
-          "label": "Frontend source",
+          "label": "Frontend",
           "href": "https://github.com/t-web-ai/social-media"
         },
         {
-          "label": "Backend source",
+          "label": "Backend",
           "href": "https://github.com/t-web-ai/social-media-server"
         }
       ]
@@ -27,20 +23,12 @@
       "technologies": ["Laravel"],
       "links": [
         {
-          "label": "Live storefront",
-          "href": "https://mobile-market-six.vercel.app"
-        },
-        {
-          "label": "Storefront source",
+          "label": "Frontend",
           "href": "https://github.com/t-web-ai/mobile-market"
         },
         {
-          "label": "Laravel source",
+          "label": "Backend",
           "href": "https://github.com/t-web-ai/mobi-mart"
-        },
-        {
-          "label": "Admin dashboard",
-          "href": "https://admin-mobimart.vercel.app"
         }
       ]
     },
