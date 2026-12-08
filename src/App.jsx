@@ -300,6 +300,53 @@ function About() {
   )
 }
 
+function ExperienceDateRange({ period }) {
+  const [start, end] = period.split(' – ')
+  const getDateParts = (value = '') => {
+    const monthYear = value.match(/^([A-Za-z]+) (\d{4})$/)
+    if (monthYear) {
+      return { year: monthYear[2], month: monthYear[1] }
+    }
+
+    if (/^\d{4}$/.test(value)) {
+      return { year: value, month: '' }
+    }
+
+    return { year: '', month: value.toUpperCase() }
+  }
+  const startDate = getDateParts(start)
+  const endDate = getDateParts(end)
+  const sameYear = startDate.year && startDate.year === endDate.year
+  const primary = endDate.month === 'PRESENT'
+    ? startDate.year
+    : sameYear
+      ? startDate.year
+      : `${startDate.year} — ${endDate.year}`
+  const secondary = sameYear || endDate.month === 'PRESENT'
+    ? [startDate.month, endDate.month].filter(Boolean).join(' — ')
+    : ''
+
+  return (
+    <div className="max-w-[190px] pt-1">
+      <span className="sr-only">{period}</span>
+      <p
+        className="m-0 font-display text-[28px] leading-none tracking-[-.05em] text-accent max-[720px]:text-[24px]"
+        aria-hidden="true"
+      >
+        {primary}
+      </p>
+      {secondary && (
+        <p
+          className="mb-0 mt-2 text-[9px] font-semibold uppercase tracking-[.12em] text-muted"
+          aria-hidden="true"
+        >
+          {secondary}
+        </p>
+      )}
+    </div>
+  )
+}
+
 function Experience() {
   return (
     <main className={pageClass}>
@@ -314,29 +361,28 @@ function Experience() {
           My path from school projects to professional full-stack development.
         </p>
       </div>
-      <section className="mt-8 space-y-3">
+      <section className="mt-8 border-t border-line" aria-label="Career history">
         {[...experience].reverse().map((item) => (
           <article
-            className="grid grid-cols-[150px_1fr] border border-line bg-panel max-[600px]:grid-cols-1"
+            className="grid grid-cols-[minmax(180px,.55fr)_minmax(0,1.45fr)] gap-10 border-b border-line py-8 max-[720px]:grid-cols-1 max-[720px]:gap-3 max-[720px]:py-6"
             key={`${item.role}-${item.period}`}
           >
-            <div className="border-r border-line p-5 max-[600px]:border-b max-[600px]:border-r-0 max-[600px]:py-3.5">
-              <p className="m-0 text-[11px] text-muted">{item.period}</p>
-            </div>
-            <div className="p-6 max-[600px]:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="m-0 font-display text-[26px] font-normal tracking-[-.03em] max-[600px]:text-[23px]">
+            <ExperienceDateRange period={item.period} />
+            <div>
+              <p className="mb-2 mt-0 text-[9px] font-semibold tracking-[.14em] text-muted">
+                {item.organization}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h2 className="m-0 font-display text-[28px] font-normal leading-tight tracking-[-.035em] max-[720px]:text-[24px]">
                   {item.role}
                 </h2>
                 {item.period.endsWith('Present') && (
-                  <span className="border border-line bg-paper px-2.5 py-1 text-[9px] font-semibold tracking-[.1em] text-muted">
+                  <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold tracking-[.12em] text-accent">
+                    <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                     CURRENT
                   </span>
                 )}
               </div>
-              <p className="mb-0 mt-2 text-[10px] font-semibold tracking-[.12em] text-muted">
-                {item.organization}
-              </p>
               <p className="mb-0 mt-4 max-w-[600px] text-sm leading-[1.75] text-muted">
                 {item.description}
               </p>
