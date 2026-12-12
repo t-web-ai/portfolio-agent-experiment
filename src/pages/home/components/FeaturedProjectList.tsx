@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { PortfolioProject } from '../../data/portfolio'
+import type { PortfolioProject } from '../../../data/portfolio'
 
 interface FeaturedProjectListProps {
   projects: PortfolioProject[]

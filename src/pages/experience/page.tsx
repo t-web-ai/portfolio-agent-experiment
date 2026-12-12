@@ -1,5 +1,5 @@
 import { portfolioData } from '../../data/portfolio'
-import ExperienceDateRange from '../../features/experience/ExperienceDateRange'
+import ExperienceDateRange from './components/ExperienceDateRange'
 import Eyebrow from '../../shared/components/Eyebrow'
 import { pageClass } from '../../shared/styles'
 

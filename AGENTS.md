@@ -4,7 +4,7 @@
 
 - This is a strict TypeScript React + Vite portfolio using React Router.
 - Keep each route page under `src/pages/<route>/page.tsx` and route definitions in `src/routes/routeItems.ts`.
-- Keep reusable domain components under `src/features/<feature>/`, shared layout and UI under `src/shared/`, and typed static portfolio data in `src/data/portfolio.json` with its TypeScript interface in `src/data/portfolio.ts`.
+- Keep page-specific components and data co-located under `src/pages/<route>/` (for example, `components/` and `data/`), shared layout and UI under `src/shared/`, and typed static portfolio data in `src/data/portfolio.json` with its TypeScript interface in `src/data/portfolio.ts`.
 - Shared navigation and footer live in `src/shared/layout/SiteLayout.tsx`.
 - Tailwind CSS v4 is configured through the Vite plugin. Keep shared design tokens and global base styles in `src/index.css`; use Tailwind utilities in TSX instead of adding component CSS files.
 - The mobile navigation uses an accessible SVG menu toggle and collapsible links.

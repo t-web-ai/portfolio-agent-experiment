@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { portfolioData } from '../../data/portfolio'
-import FeaturedProjectList from '../../features/projects/FeaturedProjectList'
+import FeaturedProjectList from './components/FeaturedProjectList'
 import Eyebrow from '../../shared/components/Eyebrow'
 import { pageShell, sectionLabelClass } from '../../shared/styles'
 
