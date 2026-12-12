@@ -11,11 +11,18 @@ function getDateParts(value = '') {
   return { year: '', month: value.toUpperCase() }
 }
 
-export default function ExperienceDateRange({ period }) {
-  const [start, end] = period.split(' – ')
+interface ExperienceDateRangeProps {
+  period: string
+}
+
+export default function ExperienceDateRange({
+  period,
+}: ExperienceDateRangeProps) {
+  const [start = '', end = ''] = period.split(' – ')
   const startDate = getDateParts(start)
   const endDate = getDateParts(end)
-  const sameYear = startDate.year && startDate.year === endDate.year
+  const sameYear =
+    startDate.year !== '' && startDate.year === endDate.year
   const primary =
     endDate.month === 'PRESENT'
       ? startDate.year

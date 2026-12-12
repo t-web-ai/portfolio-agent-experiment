@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import Eyebrow from '../../shared/components/Eyebrow.jsx'
-import { pageClass } from '../../shared/styles.js'
+import Eyebrow from '../../shared/components/Eyebrow'
+import { pageClass } from '../../shared/styles'
 
 export default function NotFoundPage() {
   return (

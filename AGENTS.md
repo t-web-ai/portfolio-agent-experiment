@@ -2,10 +2,11 @@
 
 ## App structure
 
-- This is a React + Vite portfolio using React Router.
-- Keep the main pages as separate routes: `/`, `/about`, `/projects`, and `/contact`.
-- Shared navigation, footer, pages, and Tailwind utility classes live in `src/App.jsx`.
-- Tailwind CSS v4 is configured through the Vite plugin. Keep shared design tokens and global base styles in `src/index.css`; use Tailwind utilities in JSX instead of adding component CSS files.
+- This is a strict TypeScript React + Vite portfolio using React Router.
+- Keep each route page under `src/pages/<route>/page.tsx` and route definitions in `src/routes/routeItems.ts`.
+- Keep reusable domain components under `src/features/<feature>/`, shared layout and UI under `src/shared/`, and typed static portfolio data in `src/data/portfolio.json` with its TypeScript interface in `src/data/portfolio.ts`.
+- Shared navigation and footer live in `src/shared/layout/SiteLayout.tsx`.
+- Tailwind CSS v4 is configured through the Vite plugin. Keep shared design tokens and global base styles in `src/index.css`; use Tailwind utilities in TSX instead of adding component CSS files.
 - The mobile navigation uses an accessible SVG menu toggle and collapsible links.
 - Keep project and skills content in `src/data/portfolio.json`. This is a static site: edit the JSON and redeploy to publish content updates; do not add a database.
 - Preserve the clean editorial, monochrome visual style and responsive layouts.
@@ -38,4 +39,5 @@ Do not invent additional project links, employment history, dates, metrics, or t
 ## Checks
 
 - Run `npm run lint` for linting.
-- Run `npm run build` to verify the production build.
+- Run `npm run typecheck` for TypeScript validation.
+- Run `npm run build` to verify TypeScript validation and the production build.

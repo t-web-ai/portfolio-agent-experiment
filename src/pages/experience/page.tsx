@@ -1,7 +1,7 @@
-import portfolioData from '../../data/portfolio.json'
-import ExperienceDateRange from '../../features/experience/ExperienceDateRange.jsx'
-import Eyebrow from '../../shared/components/Eyebrow.jsx'
-import { pageClass } from '../../shared/styles.js'
+import { portfolioData } from '../../data/portfolio'
+import ExperienceDateRange from '../../features/experience/ExperienceDateRange'
+import Eyebrow from '../../shared/components/Eyebrow'
+import { pageClass } from '../../shared/styles'
 
 const { experience } = portfolioData
 

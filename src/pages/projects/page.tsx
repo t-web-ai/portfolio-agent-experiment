@@ -1,6 +1,6 @@
-import portfolioData from '../../data/portfolio.json'
-import Eyebrow from '../../shared/components/Eyebrow.jsx'
-import { pageClass } from '../../shared/styles.js'
+import { portfolioData } from '../../data/portfolio'
+import Eyebrow from '../../shared/components/Eyebrow'
+import { pageClass } from '../../shared/styles'
 
 const { projects } = portfolioData
 

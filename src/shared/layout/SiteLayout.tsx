@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { pageShell } from '../styles.js'
+import { pageShell } from '../styles'
 
 const navigation = [
   { to: '/', label: 'Home', end: true },
@@ -102,7 +103,11 @@ function Footer() {
   )
 }
 
-export default function SiteLayout({ children }) {
+interface SiteLayoutProps {
+  children: ReactNode
+}
+
+export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
     <>
       <Header />

@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
+import type { PortfolioProject } from '../../data/portfolio'
 
-export default function FeaturedProjectList({ projects }) {
+interface FeaturedProjectListProps {
+  projects: PortfolioProject[]
+}
+
+export default function FeaturedProjectList({
+  projects,
+}: FeaturedProjectListProps) {
   return (
     <div className="border-t border-line">
       {projects.map((project) => (

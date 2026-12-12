@@ -12,7 +12,12 @@ import {
   siRedis,
 } from 'simple-icons'
 
-const skillIcons = {
+export interface SkillIcon {
+  hex: string
+  path: string
+}
+
+const skillIcons: Record<string, SkillIcon> = {
   react: siReact,
   nextjs: siNextdotjs,
   nodejs: siNodedotjs,

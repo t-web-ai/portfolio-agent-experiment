@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import portfolioData from '../../data/portfolio.json'
-import skillIcons from '../../features/skills/skill-icons.js'
-import Eyebrow from '../../shared/components/Eyebrow.jsx'
-import { pageClass, sectionLabelClass } from '../../shared/styles.js'
+import type { PointerEvent as ReactPointerEvent } from 'react'
+import { portfolioData } from '../../data/portfolio'
+import skillIcons from '../../features/skills/skill-icons'
+import Eyebrow from '../../shared/components/Eyebrow'
+import { pageClass, sectionLabelClass } from '../../shared/styles'
 
 const { skills } = portfolioData
 
 export default function SkillsPage() {
-  const carouselRef = useRef(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const loopWidthRef = useRef(0)
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 })
   const isDraggingRef = useRef(false)
@@ -34,9 +35,9 @@ export default function SkillsPage() {
     updateLoopWidth()
     carousel.scrollLeft = loopWidthRef.current
 
-    let frameId
+    let frameId = 0
     let previousFrame = 0
-    const animate = (timestamp) => {
+    const animate = (timestamp: number) => {
       if (previousFrame && !isDraggingRef.current && !isHoveredRef.current) {
         const elapsed = Math.min(timestamp - previousFrame, 50)
         const loopWidth = loopWidthRef.current
@@ -59,7 +60,7 @@ export default function SkillsPage() {
     }
   }, [])
 
-  const handlePointerDown = (event) => {
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     const carousel = carouselRef.current
     if (!carousel) return
@@ -73,7 +74,7 @@ export default function SkillsPage() {
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
-  const handlePointerMove = (event) => {
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return
     const carousel = carouselRef.current
     if (!carousel) return
@@ -86,7 +87,7 @@ export default function SkillsPage() {
     carousel.scrollLeft = ((position % loopWidth) + loopWidth) % loopWidth
   }
 
-  const handlePointerUp = (event) => {
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = false
     setIsDragging(false)
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -142,6 +143,9 @@ export default function SkillsPage() {
             >
               {skills.map((skill) => {
                 const icon = skillIcons[skill.icon]
+                if (!icon) {
+                  throw new Error(`Unknown skill icon: ${skill.icon}`)
+                }
                 return (
                   <li
                     className="flex w-[176px] flex-none flex-col justify-between gap-8 border border-line bg-panel p-5 transition-colors hover:border-accent max-[520px]:w-[154px] max-[520px]:gap-6 max-[520px]:p-4"
